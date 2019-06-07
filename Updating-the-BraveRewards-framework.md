@@ -30,7 +30,7 @@ When you have changes that need to be fixed in the BraveRewards.framework (such 
     ```
 1. Copy a FAT framework to `brave-rewards-ios` by running `scripts/build_in_core.sh --skip-update ~/path/to/brave-browser`.
     - _Note:_ You must include `--skip-update` or your local changes will be removed
-    - If your PR is likely to take some time and your branch is on the brave-core remote you can edit `package.json` to point brave-core to your branch. This means any `npm run init` will set brave-core to your branch and not master.
+    - If your PR is likely to take some time and your branch is on the brave-core remote you can edit `package.json` in brave-browser to point brave-core to your branch. This means any `npm run init` will set brave-core to your branch and not master.
 1. When things are working correctly, open a PR in brave-core and add all recommended reviewers.
     - Add auto-closing words to your PR description that references your original issue created in step 1 (i.e. `resolves https://github.com/brave/brave-rewards-ios/issues/9000`)
     - If your changeset does not affect the desktop build (i.e. no changes were made to non-ios files), make sure to add the appropriate CI labels to your PR *on creation*: `CI/skip-windows`, `CI/skip-linux`, `CI/skip-macos`, and `CI/skip-android`. This will cut the time waiting for CI to complete and save CI resources. If you forget to add these you can login to Jenkins and abort the build, add the labels, then restart the build.
