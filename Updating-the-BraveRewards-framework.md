@@ -21,6 +21,8 @@ When you have changes that need to be fixed in the BraveRewards.framework (such 
     - Any directories added or removed must be reflected in `BUILD.gn` (include_dirs)
 1. Build your changes:
     ```shell
+    # This has to be run at brave-browser root dir
+    cd ../..
     # Creates debug build
     npm run build -- target_os=ios
     # Creates release build
