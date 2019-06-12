@@ -30,6 +30,10 @@ When you have changes that need to be fixed in the BraveRewards.framework (such 
     # Creates arm64 build
     npm run build -- target_os=ios target_arch=arm64
     ```
+1. Run the tests:
+    ```shell
+    npm run test brave_rewards_ios_tests -- --target_os=ios
+    ```
 1. Copy a FAT framework to `brave-rewards-ios` by running `scripts/build_in_core.sh --skip-update ~/path/to/brave-browser`.
     - _Note:_ You must include `--skip-update` or your local changes will be removed
     - If your PR is likely to take some time and your branch is on the brave-core remote you can edit `package.json` in brave-browser to point brave-core to your branch. This means any `npm run init` will set brave-core to your branch and not master.
