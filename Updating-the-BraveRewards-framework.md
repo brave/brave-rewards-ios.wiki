@@ -1,16 +1,54 @@
-Making Changes to BraveRewards.framework
-----------------------------------------
+## Prerequisites
 
-When you have changes that need to be fixed in the BraveRewards.framework (such as ledger or ads API), this needs to happen in brave-core.
-
-1. Create an issue with your problem and required changes and add the `brave-core` label to that issue
-1. Clone brave-browser if you haven't already
+1. Clone [brave-browser](https://github.com/brave/brave-browser) if you haven't already
+1. Make sure you meet [brave-browser's prerequisites](https://github.com/brave/brave-browser/wiki/macOS-Development-Environment)
 1. Make sure its up to date:
     ```shell
     cd brave-browser
     git checkout -- "*" && git pull
     npm run init -- --target_os=ios
     ```
+
+## Setting up an Xcode work environment
+ 
+You can now setup an Xcode workspace to make working on iOS code much easier.
+
+Run one of the following command while at the root folder of brave-browser:
+```shell
+# Creates a debug target
+npm run build -- --target_os=ios --xcode_gen=ios
+# Creates a release target
+npm run build -- Release --target_os=ios --xcode_gen=ios
+# Creates a device build target
+npm run build -- --target_os=ios --target_arch=arm64 --xcode_gen=ios
+```
+
+Assuming you ran the first command, this will create a folder at `src/out/ios_Debug_Xcode` which will contain `Workspace.xcworkspace` with two projects:
+
+- `Products`: This will be what you build. You will likely only ever be choosing the `BraveRewards.framework` target scheme. You can remain on this scheme and still have proper autocomplete
+- `Sources`: This has all the sources of BraveRewards.framework found in its BUILD.gn and its dependencies. 
+  
+  If a file does not appear here, it is because it either:
+  - Does not appear in the `sources` list in its accompanying BUILD.gn file, or
+  - Is a generated file (such as mojo generated models)
+
+  These files can still be navigated to by ⌘-clicking `#import`s even though they don't appear in the project
+
+**Important Note**: Edits to this Xcode project do not affect the ninja build, so if you add/remove a file, you must update BUILD.gn to reflect that.
+
+### Debugging
+
+You should theoretically be able to attach the debugger to `BraveRewardsExample` and apply breakpoints to the source files and have it break but this has to be tested
+
+### Unit Tests
+
+At the moment this doesn't support setting up a unit test bundle, so any changes to the tests files must still be ran using `npm run test brave_rewards_ios_tests -- --target_os=ios` as seen below
+
+## Making Changes to BraveRewards.framework
+
+When you have changes that need to be fixed in the BraveRewards.framework (such as ledger or ads API), this needs to happen in brave-core.
+
+1. Create an issue with your problem and required changes and add the `brave-core` label to that issue
 1. Create your branch on brave-core:
     ```shell
     cd src/brave
@@ -19,7 +57,7 @@ When you have changes that need to be fixed in the BraveRewards.framework (such 
 1. Make your changes to the BraveRewards.framework files located in `src/brave/vendor/brave-ios`
     - Any files added or removed must be reflected in `BUILD.gn` (sources)
     - Any directories added or removed must be reflected in `BUILD.gn` (include_dirs)
-1. Build your changes:
+1. Build your changes either using Xcode or running one of the following commands:
     ```shell
     # This has to be run at brave-browser root dir
     cd ../..
