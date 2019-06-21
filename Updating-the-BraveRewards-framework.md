@@ -38,7 +38,11 @@ Assuming you ran the first command, this will create a folder at `src/out/ios_De
 
 ### Debugging
 
-You should theoretically be able to attach the debugger to `BraveRewardsExample` and apply breakpoints to the source files and have it break but this has to be tested
+Assuming you have created a debug simulator Xcode environment (`npm run build -- --target_os=ios --xcode_gen=ios`), you can debug both the test app and unit tests.
+
+To debug BraveRewardsExample attach to `BraveRewardsExample` via Xcode, using `Debug` > `Attach to Process` or `Attach to Process by PID or Name` if you need the debugger attached immediately at startup
+
+To debug unit tests, attach to `brave_rewards_ios_tests` via Xcode, using `Debug` > `Attach to Process by PID or Name` before running them via command below
 
 ### Unit Tests
 
