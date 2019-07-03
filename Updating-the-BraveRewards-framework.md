@@ -32,7 +32,7 @@ Assuming you ran the first command, this will create a folder at `src/out/ios_De
   - Does not appear in the `sources` list in its accompanying BUILD.gn file, or
   - Is a generated file (such as mojo generated models)
 
-  These files can still be navigated to by ⌘-clicking `#import`s even though they don't appear in the project
+  These files can still be navigated to by ⌘-clicking `#import`s even though they don't appear in the project after you have built the project at least once
 
 **Important Note**: Edits to this Xcode project do not affect the ninja build, so if you add/remove a file, you must update BUILD.gn to reflect that.
 
